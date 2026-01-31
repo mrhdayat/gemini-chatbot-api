@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÉLESTE AI | Professional Suite</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --slate-950: #020617; }
+        body { background: var(--slate-950); color: #cbd5e1; overflow: hidden; font-family: 'Inter', sans-serif; }
+        #canvas-bg { position: fixed; inset: 0; z-index: -1; opacity: 0.2; }
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .custom-scroll::-webkit-scrollbar { width: 3px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .dot-loader { width: 6px; height: 6px; background: #64748b; border-radius: 50%; animation: bounce 1.4s infinite; }
+        .dot-loader:nth-child(2) { animation-delay: 0.2s; }
+        .dot-loader:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .mermaid { background: #0f172a !important; border-radius: 1rem; padding: 1.5rem; display: flex; justify-content: center; }
+    </style>
+</head>
+<body class="flex flex-col lg:flex-row h-screen p-2 md:p-5 gap-5">
+    <canvas id="canvas-bg"></canvas>
+
+    <section id="landing" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950">
+        <div class="text-center space-y-10 px-6">
+            <h1 class="text-5xl md:text-8xl font-thin tracking-[0.4em] text-white italic">CÉLESTE</h1>
+            <p class="text-slate-500 tracking-[0.2em] text-[10px] md:text-xs uppercase font-black">Lead Software Engineer Edition</p>
+            <button onclick="bootApp()" class="px-14 py-4 border border-slate-700 text-[10px] font-black tracking-widest uppercase hover:bg-white hover:text-black transition-all rounded-full shadow-2xl">Initialize System</button>
+        </div>
+    </section>
+
+    <aside id="sidebar" class="hidden lg:flex w-80 glass rounded-[2.5rem] flex-col p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-8 px-2">
+            <span class="text-[10px] font-black tracking-widest text-slate-500 uppercase">System Archive</span>
+            <button onclick="createNewSession()" class="text-slate-400 hover:text-white transition-all"><i class="fa-solid fa-plus-circle text-lg"></i></button>
+        </div>
+        <div id="session-list" class="flex-1 space-y-3 overflow-y-auto custom-scroll pr-2"></div>
+        <div class="mt-6 p-4 bg-slate-900 rounded-3xl border border-slate-800">
+            <p class="text-[9px] font-bold text-slate-500 uppercase text-center mb-3">Multimodal Assets</p>
+            <div id="asset-gallery" class="grid grid-cols-3 gap-2 min-h-[50px]"></div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-slate-800 flex items-center gap-4">
+            <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center font-bold text-xs text-white">RH</div>
+            <div class="truncate">
+                <p class="text-[11px] font-black text-slate-200 truncate uppercase">Rahmat Hidayat, S.Kom</p>
+                <button onclick="openAnalytics()" class="text-[9px] text-slate-500 font-bold uppercase hover:text-white transition-colors">View Diagnostics</button>
+            </div>
+        </div>
+    </aside>
+
+    <main id="console" class="hidden flex-1 flex flex-col glass rounded-[2.5rem] lg:rounded-[3.5rem] overflow-hidden opacity-0 shadow-2xl relative">
+        <header class="p-6 border-b border-slate-800/50 flex justify-between bg-slate-900/40 backdrop-blur-md items-center">
+            <div class="flex items-center gap-3">
+                <div id="status-light" class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_#10b981]"></div>
+                <p id="chat-title" class="text-[10px] font-black text-slate-400 tracking-widest uppercase truncate max-w-[150px] md:max-w-xs">Console: Ready</p>
+            </div>
+            <div class="flex gap-4 items-center">
+    <select id="persona-select" class="bg-transparent text-[9px] font-black uppercase text-slate-500 outline-none cursor-pointer">
+        <option value="Profesional">👔 Profesional</option>
+        <option value="Santai">☕ Santai</option>
+        <option value="Tegas">⚖️ Tegas</option>
+    </select>
+    
+    <button id="global-stop-btn" onclick="stopAllSpeech()" class="hidden text-red-500 hover:text-red-400 transition-colors animate-pulse" title="Stop Speaking">
+        <i class="fa-solid fa-circle-stop text-xl"></i>
+    </button>
+    <button onclick="exportChat()" class="text-slate-500 hover:text-white" title="Export Chat"><i class="fa-solid fa-download"></i></button>
+    <button onclick="globalReset()" class="text-slate-500 hover:text-red-500 transition-colors"><i class="fa-solid fa-power-off"></i></button>
+</div>
+        </header>
+
+        <div id="chat-box" class="flex-1 overflow-y-auto p-6 md:p-12 space-y-10 custom-scroll"></div>
+
+        <footer class="p-6 md:p-10">
+            <div id="typing-ind" class="hidden mb-3 text-[10px] font-bold text-slate-500 italic ml-6 flex items-center gap-2">
+                <i class="fa-solid fa-microchip animate-spin text-xs"></i> Céleste is processing... <span id="current-provider" class="text-indigo-400 ml-2 uppercase"></span>
+            </div>
+            <form id="chat-form" class="max-w-4xl mx-auto flex items-center gap-3 bg-slate-900/90 p-2 rounded-[2.2rem] border border-slate-800 focus-within:border-slate-500 transition-all shadow-2xl">
+                <div class="flex items-center px-1">
+                    <button type="button" onclick="triggerMulti()" class="p-3 text-slate-500 hover:text-white transition-all"><i class="fa-solid fa-paperclip"></i></button>
+                    <button type="button" id="mic-btn" class="p-3 text-slate-500 hover:text-red-500 transition-all"><i class="fa-solid fa-microphone"></i></button>
+                </div>
+                <input id="user-input" type="text" autocomplete="off" placeholder="Masukkan Parameter Logika..." required class="flex-1 bg-transparent py-4 text-sm font-medium outline-none text-slate-200">
+                <button type="submit" id="send-btn" class="w-14 h-14 bg-white text-slate-950 rounded-[1.4rem] flex items-center justify-center hover:bg-slate-100 active:scale-90 transition-all shadow-lg">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </form>
+            <input type="file" id="file-hidden" class="hidden" accept="image/*,audio/*,application/pdf">
+        </footer>
+    </main>
+
+    <div id="modal-analytics" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-slate-900 w-full max-w-xl rounded-[3rem] p-8 md:p-12 border border-slate-800 space-y-8 relative overflow-hidden">
+            <button onclick="closeAnalytics()" class="absolute top-8 right-8 text-slate-400 hover:text-white transition-all"><i class="fa-solid fa-circle-xmark text-3xl"></i></button>
+            <h2 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter italic border-b border-slate-800 pb-4">CÉLESTE DIAGNOSTICS</h2>
+            <div class="bg-slate-950 p-4 md:p-6 rounded-[2rem] border border-slate-800 shadow-inner">
+                <canvas id="activity-chart"></canvas>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 text-center shadow-lg">
+                    <p class="text-[9px] font-bold text-slate-500 uppercase mb-2 tracking-widest">Network Latency</p>
+                    <p id="latency-val" class="text-3xl font-black text-white">0.0s</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-3xl border border-slate-800 text-center shadow-lg">
+                    <p class="text-[9px] font-bold text-slate-500 uppercase mb-2 tracking-widest">Dynamic Tokens</p>
+                    <p id="token-val" class="text-3xl font-black text-white">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

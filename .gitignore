@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment Variables (SANGAT PENTING: Agar API Key tidak bocor)
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs
+*.log
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Backup Files & Temp
+indexbackup.js
+*.bak
+*.tmp
+temp/
