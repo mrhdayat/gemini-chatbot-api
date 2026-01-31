@@ -80,40 +80,50 @@ GEMINI-CHATBOT-API/
 ├── package.json            # Project Dependencies
 └── README.md               # Documentation
 ```
-🚀 Installation Guide
+## 🚀 Installation Guide
+
 Follow these steps to run the project locally.
 
-Prerequisites
-Node.js (v18.x or higher)
+### Prerequisites
+* **Node.js** (v18.x or higher)
+* **Git**
 
-Git
-
-Step 1: Clone Repository
-Bash
+### Step 1: Clone Repository
+```bash
 git clone [https://github.com/mrhdayat/gemini-chatbot-api.git](https://github.com/mrhdayat/gemini-chatbot-api.git)
 cd gemini-chatbot-api
+```
 
-Step 2: Install Dependencies
+### Step 2: Install Dependencies
+```Bash
 npm install
-Step 3: Configure Environment
+```
+
+### Step 3: Configure Environment
 Create a .env file in the root directory and add your API keys: (Buat file .env di folder root dan masukkan API key Anda)
 
 Cuplikan kode
+```bash
 # Primary Provider (Required for Session 5)
 GEMINI_API_KEY=your_google_ai_studio_key_here
-
 # Secondary Providers (Optional - for Fallback demo)
 OPENROUTER_API_KEY=your_openrouter_key
 HF_TOKEN=your_huggingface_token
-Step 4: Run Application
+```
+
+### Step 4: Run Application
+```Bash
 node index.js
 The server will start at: http://localhost:3000
+```
 
-📸 Usage Examples
-Chat Integration: Type any query to interact with Gemini 2.5 Flash.
+### 📸 Usage Examples
+- **Chat Integration:** Type any query to interact with Gemini 2.5 Flash.
+- **Multimodal Task:** Click the 📎 icon to upload an image and ask Gemini to analyze it.
+- **Diagram Generation:** Ask the AI to "Create a flowchart for a login process," and it will render a Mermaid diagram instantly.
+- **Math Rendering:** Try asking for complex math formulas (e.g., "Show me the integral of x squared").
+---
 
-Multimodal Task: Click the 📎 icon to upload an image and ask Gemini to analyze it.
-
-Diagram Generation: Ask the AI to "Create a flowchart for a login process," and it will render a Mermaid diagram instantly.
-
-Math Rendering: Try asking for complex math formulas (e.g., "Show me the integral of x squared").
+### 📄 License
+- **Developed by:** Muhammad Rahmat Hidayat, S.Kom.
+- **Submitted for** Kode.id / Hacktiv8 AI Developer Course.
